@@ -13,10 +13,15 @@ import java.util.Arrays;
  */
 public class Main {
 
-    public static void main(String a[]) {
+    public static void main(String a[]) throws InterruptedException {
         System.out.println(bytesToHex(PiDigits.getDigits(0, 10)));
         System.out.println(bytesToHex(PiDigits.getDigits(1, 100)));
-        System.out.println(bytesToHex(PiDigits.getDigits(1, 1000000)));
+        // System.out.println(bytesToHex(PiDigits.getDigits(1, 1000000)));
+
+        PiCounterThread thread = new PiCounterThread(0,10);
+        thread.start();
+        thread.join();
+        System.out.println(bytesToHex(thread.getSum()));
     }
 
     private final static char[] hexArray = "0123456789ABCDEF".toCharArray();
